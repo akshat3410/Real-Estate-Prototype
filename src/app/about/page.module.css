@@ -1,0 +1,189 @@
+.main {
+    padding-top: 0;
+    /* Let hero take full height if needed, or handle nav spacing */
+}
+
+/* Hero Section */
+.hero {
+    height: 70vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.heroBackground {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.heroImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: zoomSlow 30s ease infinite alternate;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.6) 0%,
+            rgba(0, 0, 0, 0.4) 50%,
+            rgba(0, 0, 0, 0.7) 100%);
+    z-index: 1;
+}
+
+.heroContent {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 2rem;
+    animation: fadeUp 1s ease-out forwards;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    line-height: 1;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Story Section */
+.storySection {
+    padding: 10rem 0;
+    background: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+.sectionTitle {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    color: var(--color-primary);
+    margin-bottom: 2rem;
+    line-height: 1.1;
+}
+
+.text {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.imageWrapper {
+    border-radius: 2px;
+    overflow: hidden;
+    height: 600px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.storyImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
+}
+
+.imageWrapper:hover .storyImage {
+    transform: scale(1.05);
+}
+
+/* Stats Section */
+.statsSection {
+    background: var(--color-primary);
+    color: white;
+    padding: 8rem 0;
+}
+
+.statsGrid {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.statNumber {
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    color: var(--color-accent);
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.statLabel {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+}
+
+@keyframes zoomSlow {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
+
+    .title {
+        font-size: 3.5rem;
+    }
+
+    .statsGrid {
+        flex-direction: column;
+        gap: 4rem;
+    }
+
+    .imageWrapper {
+        height: 400px;
+    }
+}
